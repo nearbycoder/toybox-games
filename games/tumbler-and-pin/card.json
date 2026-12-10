@@ -1,0 +1,11 @@
+{
+  "order": 6,
+  "title": "Tumbler & Pin",
+  "tagline": "Be the town locksmith",
+  "description": "Customers keep locking themselves out. Feel pins set, rake wafers, slide levers, turn discs and spin safe dials in clear 3D cutaways, and fill your key cabinet.",
+  "chips": ["Mechanism puzzles", "3D", "24 locks", "5 lock types"],
+  "accent": "#b5651d",
+  "coverAlt": "Tumbler & Pin cover: a brass pin-tumbler lock cut open to show its springs and pins, with a pick inserted, keys and a small treasure chest on a workbench",
+  "controls": "Mouse, keyboard or touch",
+  "summary": "A locksmith puzzle game in 3D cutaways. Open 24 locks for the townsfolk across five lock families (pin tumbler, wafer, lever, disc detainer and combination dial), each with its own logic, and collect every key. Three.js."
+}
