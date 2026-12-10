@@ -1,0 +1,16 @@
+{
+  "order": 5,
+  "title": "Unbuild",
+  "tagline": "Pop it apart, brick by brick. Find what's inside.",
+  "description": "Tap and hold to pop bricks off a giant toy-brick sculpture. They tumble into colour bins, full bins turn into coins, and coins buy a bigger scoop, chain pops, a magnet and helper robots. Take it all apart to find the treasure hidden inside.",
+  "chips": [
+    "Clicker",
+    "3D",
+    "6 sculptures",
+    "Relaxing"
+  ],
+  "accent": "#e8483b",
+  "coverAlt": "Unbuild cover: a giant toy-brick rubber duck on a turntable, with bricks popping off and tumbling into colour bins",
+  "controls": "Mouse, keyboard or touch",
+  "summary": "A cozy clearing incremental. Pop a brick sculpture apart, fill colour bins for coins, buy upgrades and helper robots, and find the treasure hidden in each of six sculptures, from a rubber duck to a dragon. About 30 to 45 minutes to the ending. Three.js."
+}
