@@ -1,0 +1,11 @@
+{
+  "order": 7,
+  "title": "Overhang",
+  "tagline": "Every brick must grip a stud",
+  "description": "Fill each outline exactly with the bricks in your tray, but every brick has to grip a stud below it. Ledges, bridges, smooth tiles and tall bricks make every build a little plan.",
+  "chips": ["Logic", "36 levels", "Endless"],
+  "accent": "#2f7fe0",
+  "coverAlt": "Overhang cover: a colourful side-view brick build with a long ledge hanging out over the edge",
+  "controls": "Mouse, keyboard or touch",
+  "summary": "Side-view brick-fitting puzzles. Fill the outline with the tray's bricks, and every brick must grip a stud of the brick below, so ledges and bridges take planning. 36 hand-made levels in five sets, plus endless generated builds, every one proved solvable by a solver. Canvas 2D."
+}
