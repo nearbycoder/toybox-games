@@ -1,0 +1,16 @@
+{
+  "order": 3,
+  "title": "Gear Garden",
+  "tagline": "Build tiny machines. Bring the garden back.",
+  "description": "Fit gears and belts onto a pegboard, press Run, and get the water onto the thirsty flowers. Use as few parts as you can for three stars.",
+  "chips": [
+    "Physics",
+    "Machines",
+    "30 levels",
+    "Daily"
+  ],
+  "accent": "#2e9a3e",
+  "coverAlt": "Gear Garden cover: red and grey gears with a belt on a wooden pegboard in a flower garden",
+  "controls": "Mouse, keyboard or touch",
+  "summary": "A contraption puzzle. Fit gears and belts on a pegboard, press Run, and get the water and seeds where they need to go. 30 machines in three gardens, plus a daily machine. Canvas 2D with planck.js physics."
+}

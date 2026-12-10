@@ -1,0 +1,16 @@
+{
+  "order": 4,
+  "title": "Fishbowl Express",
+  "tagline": "Build a cart. Carry the fish. Don't spill!",
+  "description": "Snap bricks, wheels and springs into a cart, press Go, and roll a sloshing fishbowl down a wobbly track. Arrive with enough water to earn the stars.",
+  "chips": [
+    "Physics",
+    "3D",
+    "30 courses",
+    "Daily"
+  ],
+  "accent": "#e8603c",
+  "coverAlt": "Fishbowl Express cover: a toy-brick cart with big wheels carrying a goldfish bowl along a wooden track",
+  "controls": "Mouse, keyboard or touch",
+  "summary": "A build-then-run physics puzzle. Snap a cart together from a small kit, press Go, and carry a sloshing goldfish bowl to the finish. 30 courses in three worlds, plus a daily course. Three.js with Rapier physics."
+}

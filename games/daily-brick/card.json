@@ -1,0 +1,16 @@
+{
+  "order": 2,
+  "title": "Daily Brick",
+  "tagline": "A new tower puzzle every day",
+  "description": "Fill the plot with brick towers so every row and column has one of each height. The edge numbers say how many towers you can see from that side.",
+  "chips": [
+    "Logic",
+    "3 dailies",
+    "Archive",
+    "Endless"
+  ],
+  "accent": "#2f7fe0",
+  "coverAlt": "Daily Brick cover: a square plot of colourful toy-brick towers of different heights",
+  "controls": "Mouse, keyboard or touch",
+  "summary": "Brick-tower logic puzzles. Every row and column holds one tower of each height, and the edge clues count the towers you can see. Three new puzzles every day (4×4, 5×5, 6×6), an archive and endless play. Canvas 2D."
+}

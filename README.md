@@ -1,17 +1,19 @@
 # Toybox Games
 
-Four free, open-source puzzle games for the browser, made of toy bricks, gears and one very patient goldfish. No ads, no accounts, no tracking. Progress saves in your own browser.
+Free, open-source puzzle games for the browser, made of toy bricks, gears and other little machines. No ads, no accounts, no tracking. Progress saves in your own browser.
 
 **Play them here: https://nearbycoder.github.io/toybox-games/**
 
+<!-- games:start -->
 | | Game | What it is |
 |---|---|---|
-| <img src="site/covers/stud-logic.jpg" width="220" alt="Stud Logic"> | **[Stud Logic](https://nearbycoder.github.io/toybox-games/stud-logic/)** | Picture-logic (nonogram) puzzles on a board of toy bricks. A finished puzzle rises into a 3D brick model you can spin. 120 puzzles on themed shelves, plus a daily puzzle. Three.js. |
-| <img src="site/covers/daily-brick.jpg" width="220" alt="Daily Brick"> | **[Daily Brick](https://nearbycoder.github.io/toybox-games/daily-brick/)** | Brick-tower logic puzzles. Every row and column holds one tower of each height, and the edge clues count the towers you can see. Three new puzzles every day (4×4, 5×5, 6×6), an archive and endless play. Canvas 2D. |
-| <img src="site/covers/gear-garden.jpg" width="220" alt="Gear Garden"> | **[Gear Garden](https://nearbycoder.github.io/toybox-games/gear-garden/)** | A contraption puzzle. Fit gears and belts on a pegboard, press Run, and get the water and seeds where they need to go. 30 machines in three gardens, plus a daily machine. Canvas 2D with planck.js physics. |
-| <img src="site/covers/fishbowl-express.jpg" width="220" alt="Fishbowl Express"> | **[Fishbowl Express](https://nearbycoder.github.io/toybox-games/fishbowl-express/)** | A build-then-run physics puzzle. Snap a cart together from a small kit, press Go, and carry a sloshing goldfish bowl to the finish. 30 courses in three worlds, plus a daily course. Three.js with Rapier physics. |
+| <img src="games/stud-logic/cover.jpg" width="220" alt="Stud Logic"> | **[Stud Logic](https://nearbycoder.github.io/toybox-games/stud-logic/)** | Picture-logic (nonogram) puzzles on a board of toy bricks. A finished puzzle rises into a 3D brick model you can spin. 120 puzzles on themed shelves, plus a daily puzzle. Three.js. |
+| <img src="games/daily-brick/cover.jpg" width="220" alt="Daily Brick"> | **[Daily Brick](https://nearbycoder.github.io/toybox-games/daily-brick/)** | Brick-tower logic puzzles. Every row and column holds one tower of each height, and the edge clues count the towers you can see. Three new puzzles every day (4×4, 5×5, 6×6), an archive and endless play. Canvas 2D. |
+| <img src="games/gear-garden/cover.jpg" width="220" alt="Gear Garden"> | **[Gear Garden](https://nearbycoder.github.io/toybox-games/gear-garden/)** | A contraption puzzle. Fit gears and belts on a pegboard, press Run, and get the water and seeds where they need to go. 30 machines in three gardens, plus a daily machine. Canvas 2D with planck.js physics. |
+| <img src="games/fishbowl-express/cover.jpg" width="220" alt="Fishbowl Express"> | **[Fishbowl Express](https://nearbycoder.github.io/toybox-games/fishbowl-express/)** | A build-then-run physics puzzle. Snap a cart together from a small kit, press Go, and carry a sloshing goldfish bowl to the finish. 30 courses in three worlds, plus a daily course. Three.js with Rapier physics. |
+<!-- games:end -->
 
-Every game works with a mouse, a keyboard or touch, on desktop and phones, in either orientation. Every puzzle and level is checked by code to have a solution.
+Every game works with a mouse, a keyboard or touch, on desktop and phones, in either orientation.
 
 ## Run it locally
 
@@ -19,17 +21,21 @@ You need Node.js 22.12 or newer.
 
 ```sh
 npm install
-npm run dev:stud-logic        # or dev:daily-brick, dev:gear-garden, dev:fishbowl-express
+npm run dev -- stud-logic      # any folder name under games/
 ```
 
-Build the whole site (the game picker plus all four games) into `dist/`, then preview it:
+Build the whole site (the game picker plus every game) into `dist/`, then preview it:
 
 ```sh
 npm run build
-npm run preview               # http://localhost:4173/
+npm run preview                # http://localhost:4173/
 ```
 
-`npm run typecheck` type-checks every game. `npm run build -- gear-garden` rebuilds one game.
+Other scripts:
+
+- `npm run typecheck` type-checks every game. Add `-- <game>` to check just one.
+- `npm run build -- <game>` rebuilds one game plus the picker.
+- `npm run readme` regenerates the games table above from each game's `card.json`.
 
 ## How it's laid out
 
@@ -38,26 +44,26 @@ core/                 shared code: Web Audio mixer, save store, storage, device 
 games/<game>/
   index.html          the game's page
   vite.config.ts      builds into dist/<game>/
+  card.json           title, blurb and tags for the picker and this README
+  cover.jpg           960×540 picker image
   src/                TypeScript source
   public/             sounds, images and 3D models, copied as-is
-site/                 the game picker (static HTML), copied to dist/
-scripts/              build and type-check helpers
+site/                 the picker page template (cards are filled in at build time)
+scripts/              build, dev, type-check and README helpers
+docs/                 how to add a game
 .github/workflows/    builds and deploys to GitHub Pages on every push to main
 ```
 
 Each game is a standalone Vite app with relative paths, so you can copy any `dist/<game>/` folder to any static host and it will run there.
 
-To add a game:
-1. Add a folder under `games/` with its own `vite.config.ts` that outputs to `dist/<game>/`.
-2. Add its name to `scripts/games.mjs`.
-3. Add a card to `site/index.html`.
+Want to add a game? See [docs/adding-a-game.md](docs/adding-a-game.md). A new folder with a `card.json` shows up in the picker by itself.
 
 ## How these were made
 
 The games were built with AI tools:
 
 - code by Claude (Anthropic);
-- sound effects and music by ElevenLabs;
+- sound effects and music by ElevenLabs, plus some sounds synthesized in code;
 - cover and background art with Gemini (Nano Banana);
 - 3D models made procedurally with Sculta and cleaned up with Hullyeah.
 

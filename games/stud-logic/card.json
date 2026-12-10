@@ -1,0 +1,16 @@
+{
+  "order": 1,
+  "title": "Stud Logic",
+  "tagline": "Picture logic, brick by brick",
+  "description": "Use the row and column numbers to work out which cells hold bricks. Finish a puzzle and the picture rises off the board as a 3D brick model you can spin.",
+  "chips": [
+    "Logic",
+    "3D",
+    "120 puzzles",
+    "Daily"
+  ],
+  "accent": "#e0721a",
+  "coverAlt": "Stud Logic cover: a fox picture built from orange and white toy bricks next to a number-clue grid",
+  "controls": "Mouse, keyboard or touch",
+  "summary": "Picture-logic (nonogram) puzzles on a board of toy bricks. A finished puzzle rises into a 3D brick model you can spin. 120 puzzles on themed shelves, plus a daily puzzle. Three.js."
+}

@@ -2,16 +2,14 @@
   "name": "toybox-games",
   "version": "1.0.0",
   "private": true,
-  "description": "Four free, open-source browser games: Stud Logic, Daily Brick, Gear Garden and Fishbowl Express.",
+  "description": "Free, open-source browser puzzle games: a game picker plus one folder per game.",
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "dev:stud-logic": "vite --config games/stud-logic/vite.config.ts",
-    "dev:daily-brick": "vite --config games/daily-brick/vite.config.ts",
-    "dev:gear-garden": "vite --config games/gear-garden/vite.config.ts",
-    "dev:fishbowl-express": "vite --config games/fishbowl-express/vite.config.ts",
+    "dev": "node scripts/dev.mjs",
     "typecheck": "node scripts/typecheck.mjs",
     "build": "node scripts/build.mjs",
+    "readme": "node scripts/readme.mjs",
     "preview": "vite preview --outDir dist --port 4173"
   },
   "dependencies": {
