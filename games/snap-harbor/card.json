@@ -1,0 +1,16 @@
+{
+  "order": 10,
+  "title": "Snap Harbor",
+  "tagline": "Snap the storm-wrecked harbor back to life, brick by brick.",
+  "description": "Tap glowing blueprints to snap bricks into place. Every finished building brings more boats and helpers, until the whole harbor is bright again and you light the lighthouse.",
+  "chips": [
+    "Cozy",
+    "3D",
+    "Idle builder",
+    "21 buildings"
+  ],
+  "accent": "#1a72ad",
+  "coverAlt": "Snap Harbor cover: a little toy-brick harbor town with colourful houses, boats at the piers and a striped lighthouse",
+  "controls": "Mouse, keyboard or touch",
+  "summary": "A cozy restoration builder. Boats bring bricks, you and your helpers snap them into glowing blueprints, and three districts come back to life on the way to lighting the lighthouse. About half an hour from storm to lighthouse. Three.js."
+}
