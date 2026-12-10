@@ -1,0 +1,830 @@
+:root {
+  --ink: #2a2f3a;
+  --muted: #5d6674;
+  --card: #fffaf0;
+  --line: #eadfc9;
+  --red: #e0412f;
+  --red-d: #a82a1d;
+  --yellow: #f6c02a;
+  --yellow-d: #c4900a;
+  --blue: #2e6fd8;
+  --blue-d: #1f4f9e;
+  --green: #37a552;
+  --sa-t: env(safe-area-inset-top, 0px);
+  --sa-r: env(safe-area-inset-right, 0px);
+  --sa-b: env(safe-area-inset-bottom, 0px);
+  --sa-l: env(safe-area-inset-left, 0px);
+  --font: Fredoka, 'Trebuchet MS', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font);
+  color: var(--ink);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  overscroll-behavior: none;
+}
+
+#app {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #e9d4b4 var(--bg, none) center / cover no-repeat;
+  transition: background-image 0.3s;
+}
+#app::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 55%, rgba(255, 246, 228, 0.55), rgba(255, 246, 228, 0) 62%),
+    linear-gradient(180deg, rgba(255, 244, 222, 0.38), rgba(60, 40, 20, 0.2));
+  pointer-events: none;
+}
+
+#stage {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+}
+#stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+body.ready #stage canvas {
+  opacity: 1;
+}
+
+#loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+}
+#loading .spin {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--red);
+  box-shadow: inset 0 -6px 0 var(--red-d);
+  animation: wob 0.9s ease-in-out infinite;
+}
+@keyframes wob {
+  50% {
+    transform: rotate(90deg) scale(0.85);
+  }
+}
+
+#screen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ---------- buttons ---------- */
+
+button {
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--ink);
+  border: 0;
+  margin: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 4px 0 #d9ccb4, 0 8px 18px rgba(42, 47, 58, 0.14);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease, opacity 0.2s;
+  position: relative;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+button:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #d9ccb4, 0 3px 8px rgba(42, 47, 58, 0.12);
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+button .ic {
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+button.primary {
+  background: var(--red);
+  color: #fff;
+  box-shadow: 0 4px 0 var(--red-d), 0 8px 18px rgba(168, 42, 29, 0.3);
+}
+button.primary:active:not(:disabled) {
+  box-shadow: 0 1px 0 var(--red-d);
+}
+button.big {
+  min-height: 62px;
+  font-size: 26px;
+  padding: 0 34px;
+  border-radius: 20px;
+}
+button.big .ic {
+  width: 26px;
+  height: 26px;
+}
+button.icon {
+  width: 52px;
+  min-height: 52px;
+  padding: 0;
+  border-radius: 16px;
+}
+
+/* ---------- play screen ---------- */
+
+.play {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.play .topbar,
+.play .bottombar,
+.play button.tilt {
+  transition: opacity 0.4s ease, visibility 0.4s;
+}
+/* The trophy has the stage to itself. */
+.play.reveal .topbar,
+.play.reveal .bottombar,
+.play.reveal button.tilt {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.topbar {
+  position: absolute;
+  top: calc(8px + var(--sa-t));
+  left: calc(8px + var(--sa-l));
+  right: calc(8px + var(--sa-r));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.topbar .name {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(255, 250, 240, 0.92);
+  border-radius: 16px;
+  padding: 4px 16px;
+  box-shadow: 0 4px 14px rgba(42, 47, 58, 0.12);
+  min-width: 0;
+}
+.topbar .name b {
+  font-size: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.topbar .name .time {
+  font-size: 14px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+button.hint {
+  min-height: 52px;
+  padding: 0 12px 0 10px;
+  gap: 6px;
+  background: var(--yellow);
+  box-shadow: 0 4px 0 var(--yellow-d), 0 8px 18px rgba(196, 144, 10, 0.3);
+}
+button.hint .ic {
+  width: 26px;
+  height: 26px;
+}
+button.hint .dots {
+  display: flex;
+  gap: 4px;
+}
+button.hint .dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(42, 47, 58, 0.22);
+}
+button.hint .dots i.on {
+  background: #fff;
+  box-shadow: 0 0 0 2px rgba(42, 47, 58, 0.55);
+}
+button.hint.empty {
+  background: #efe3c4;
+  box-shadow: 0 4px 0 #d3c49e;
+}
+
+.bottombar {
+  position: absolute;
+  bottom: calc(8px + var(--sa-b));
+  left: calc(8px + var(--sa-l));
+  right: calc(8px + var(--sa-r));
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  height: 76px;
+}
+button.turn {
+  width: 60px;
+  height: 76px;
+  padding: 0;
+  border-radius: 18px;
+  flex: none;
+  background: var(--blue);
+  color: #fff;
+  box-shadow: 0 4px 0 var(--blue-d), 0 8px 18px rgba(31, 79, 158, 0.3);
+}
+button.turn .ic {
+  width: 32px;
+  height: 32px;
+}
+.traywrap {
+  flex: 1;
+  min-width: 0;
+  background: rgba(255, 250, 240, 0.94);
+  border-radius: 18px;
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.06), 0 6px 18px rgba(42, 47, 58, 0.14);
+  pointer-events: auto;
+  overflow: hidden;
+}
+.tray {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tray::-webkit-scrollbar {
+  display: none;
+}
+.tray .empty {
+  margin: 0 auto;
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+  white-space: normal;
+  line-height: 1.2;
+}
+.tray .slot {
+  flex: none;
+  width: 62px;
+  height: 62px;
+  min-height: 0;
+  padding: 0;
+  border-radius: 14px;
+  background: #ddd3bf;
+  box-shadow: inset 0 2px 4px rgba(42, 47, 58, 0.16), 0 2px 0 #fff;
+}
+.tray .slot img {
+  width: 56px;
+  height: 56px;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 0 rgba(42, 47, 58, 0.45)) drop-shadow(0 0 1px rgba(42, 47, 58, 0.5));
+}
+/* Gears drawn to scale against each other: size is the whole point of them. */
+.tray .slot[data-kind='gS'] img {
+  transform: scale(0.6);
+}
+.tray .slot[data-kind='gM'] img {
+  transform: scale(0.8);
+}
+.tray .slot .key {
+  position: absolute;
+  right: 4px;
+  bottom: 2px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.tray .slot.on {
+  background: #e6dcc6;
+  box-shadow: 0 0 0 3px var(--yellow), 0 3px 0 var(--yellow-d);
+  transform: translateY(-3px);
+}
+.tray.flash {
+  animation: flash 0.6s ease;
+}
+@keyframes flash {
+  30% {
+    background: #fff1b8;
+  }
+}
+
+button.tilt {
+  position: absolute;
+  right: calc(12px + var(--sa-r));
+  bottom: calc(96px + var(--sa-b));
+  width: 52px;
+  min-height: 52px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.toast {
+  position: absolute;
+  left: 50%;
+  top: calc(70px + var(--sa-t));
+  transform: translate(-50%, -8px);
+  max-width: min(92vw, 520px);
+  width: max-content;
+  padding: 9px 16px;
+  border-radius: 14px;
+  background: rgba(36, 40, 50, 0.88);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.2s, transform 0.2s;
+  pointer-events: none;
+}
+.toast.on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.hand {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  display: none;
+  z-index: 3;
+}
+.hand.on {
+  display: block;
+}
+.hand .ic {
+  position: absolute;
+  left: -16px;
+  top: -2px;
+  width: 58px;
+  height: 58px;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
+  animation: poke 0.9s ease-in-out infinite;
+}
+@keyframes poke {
+  50% {
+    transform: translateY(10px);
+  }
+}
+
+.popup {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: none;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 18px;
+  background: rgba(255, 250, 240, 0.96);
+  box-shadow: 0 8px 24px rgba(42, 47, 58, 0.25);
+  pointer-events: auto;
+  z-index: 4;
+}
+.popup.on {
+  display: flex;
+}
+.popup button {
+  min-height: 52px;
+  padding: 0 14px;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(36, 30, 20, 0.42);
+  pointer-events: auto;
+  z-index: 5;
+}
+.overlay.on {
+  display: flex;
+}
+.panel {
+  width: min(440px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  background: var(--card);
+  border-radius: 24px;
+  padding: 22px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  text-align: center;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+  animation: pop 0.25s ease-out;
+}
+@keyframes pop {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+}
+.panel h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+}
+.panel .sub {
+  margin: 0;
+  font-size: 16px;
+  color: var(--muted);
+}
+.panel .row {
+  display: flex;
+  gap: 10px;
+}
+.panel .row > * {
+  flex: 1;
+}
+.panel .keys {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+.panel.win img.trophy {
+  width: 132px;
+  height: 132px;
+  margin: -8px auto -6px;
+  animation: bob 2s ease-in-out infinite;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-6px) rotate(-3deg);
+  }
+}
+.panel .stats {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.panel .stats div {
+  flex: 1;
+  background: #fff;
+  border-radius: 14px;
+  padding: 8px 4px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 0 var(--line);
+}
+.panel .stats b {
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+.panel .stats span {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* ---------- title ---------- */
+
+.title {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.title .head {
+  position: absolute;
+  top: calc(10px + var(--sa-t));
+  left: calc(10px + var(--sa-l));
+  right: calc(10px + var(--sa-r));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.title .back {
+  pointer-events: auto;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  background: rgba(255, 250, 240, 0.92);
+  padding: 12px 16px;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(42, 47, 58, 0.12);
+}
+.title .toggles {
+  display: flex;
+  gap: 8px;
+}
+.title .logo {
+  position: absolute;
+  top: calc(68px + var(--sa-t));
+  left: 0;
+  right: 0;
+  text-align: center;
+}
+.title h1 {
+  margin: 0;
+  font-size: clamp(44px, 9vw, 76px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 1px;
+}
+.title h1 span {
+  display: inline-block;
+  padding: 2px 14px 6px;
+  border-radius: 14px;
+  color: #fff;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.18);
+}
+.title h1 .b1 {
+  background: var(--red);
+  box-shadow: inset 0 -7px 0 var(--red-d), 0 8px 18px rgba(0, 0, 0, 0.16);
+  transform: rotate(-3deg);
+}
+.title h1 .b2 {
+  background: var(--yellow);
+  color: #5a3c00;
+  text-shadow: none;
+  box-shadow: inset 0 -7px 0 var(--yellow-d), 0 8px 18px rgba(0, 0, 0, 0.16);
+  transform: rotate(2deg);
+}
+.title .logo p {
+  margin: 12px auto 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  background: rgba(255, 250, 240, 0.85);
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 12px;
+}
+.title .foot {
+  position: absolute;
+  left: calc(10px + var(--sa-l));
+  right: calc(10px + var(--sa-r));
+  bottom: calc(12px + var(--sa-b));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.title .shelf {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  background: rgba(255, 250, 240, 0.88);
+  padding: 4px 12px;
+  border-radius: 12px;
+}
+.title .shelf .ic {
+  width: 18px;
+  height: 18px;
+  color: var(--yellow-d);
+}
+.title .cards {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  max-width: 880px;
+  justify-content: center;
+}
+.title .card {
+  flex: 1;
+  max-width: 290px;
+  min-height: 72px;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 10px;
+  padding: 6px 12px 6px 8px;
+  border-radius: 18px;
+  white-space: normal;
+  border: 3px solid transparent;
+}
+.title .card.on {
+  border-color: var(--c);
+  transform: translateY(-2px);
+}
+.title .card .tro {
+  position: relative;
+  flex: none;
+  width: 56px;
+  height: 56px;
+}
+.title .card img.trophy {
+  width: 56px;
+  height: 56px;
+}
+.title .card:not(.done) img.trophy {
+  filter: brightness(0) opacity(0.22);
+}
+.title .card .lockic {
+  position: absolute;
+  inset: 14px;
+  width: 28px;
+  height: 28px;
+  color: var(--muted);
+}
+.title .card .txt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.title .card .txt b {
+  font-size: 18px;
+  color: var(--c);
+}
+.title .card .txt span {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  line-height: 1.2;
+}
+.title .card.locked {
+  cursor: default;
+  background: #f1eadb;
+}
+.title .card.locked .txt b {
+  color: var(--muted);
+}
+/* Gold on cream is too faint for words: a deeper gold for the name. */
+.title .card[data-box='gold']:not(.locked) .txt b {
+  color: #8f6400;
+}
+
+@media (max-width: 640px) {
+  .title .cards {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .title .card {
+    max-width: none;
+    min-height: 60px;
+  }
+  .title .card .tro,
+  .title .card img.trophy {
+    width: 46px;
+    height: 46px;
+  }
+  .title .card .lockic {
+    inset: 10px;
+    width: 26px;
+    height: 26px;
+  }
+  .title .logo p {
+    font-size: 15px;
+  }
+  .topbar .name b {
+    font-size: 15px;
+  }
+}
+
+/* Narrow phones: four tray slots fit between the turn buttons. */
+@media (max-width: 440px) {
+  .bottombar {
+    gap: 6px;
+  }
+  button.turn {
+    width: 52px;
+  }
+  .tray {
+    gap: 4px;
+    padding: 0 6px;
+  }
+  .tray .slot {
+    width: 50px;
+    height: 50px;
+  }
+  .tray .slot img {
+    width: 46px;
+    height: 46px;
+  }
+}
+
+/* No keyboard on touch screens: skip the key list. */
+@media (hover: none) and (pointer: coarse) {
+  .panel .keys {
+    display: none;
+  }
+}
+
+/* Short landscape screens (phones on their side): panels go to the sides. */
+@media (max-height: 520px) and (min-aspect-ratio: 4/3) {
+  .title .logo {
+    top: calc(66px + var(--sa-t));
+    left: calc(14px + var(--sa-l));
+    right: auto;
+    width: 30vw;
+    text-align: left;
+  }
+  .title h1 {
+    font-size: 40px;
+  }
+  .title h1 span {
+    display: block;
+    width: max-content;
+    margin-bottom: 6px;
+  }
+  .title .logo p {
+    font-size: 14px;
+  }
+  .title .foot {
+    left: auto;
+    top: calc(10px + var(--sa-t));
+    width: min(330px, 40vw);
+    justify-content: flex-end;
+  }
+  .title .cards {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .title .card {
+    max-width: none;
+    min-height: 56px;
+  }
+  .title .card .tro,
+  .title .card img.trophy {
+    width: 42px;
+    height: 42px;
+  }
+  .title .card .lockic {
+    inset: 8px;
+    width: 26px;
+    height: 26px;
+  }
+  .title .head {
+    right: auto;
+    gap: 10px;
+  }
+  .bottombar {
+    height: 60px;
+  }
+  button.turn {
+    height: 60px;
+  }
+  .tray .slot {
+    width: 50px;
+    height: 50px;
+  }
+  .tray .slot img {
+    width: 46px;
+    height: 46px;
+  }
+  button.tilt {
+    bottom: calc(78px + var(--sa-b));
+  }
+  /* Messages sit in the empty space beside the box, not over its top. */
+  .toast {
+    left: calc(12px + var(--sa-l));
+    top: calc(76px + var(--sa-t));
+    max-width: min(250px, 29vw);
+    transform: translate(0, -8px);
+    font-size: 15px;
+    text-align: left;
+  }
+  .toast.on {
+    transform: translate(0, 0);
+  }
+  button.big {
+    min-height: 54px;
+    font-size: 22px;
+  }
+}

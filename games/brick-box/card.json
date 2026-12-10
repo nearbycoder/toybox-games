@@ -1,0 +1,15 @@
+{
+  "order": 8,
+  "title": "Brick Box",
+  "tagline": "A puzzle box built from toy bricks",
+  "description": "Turn the box, follow the strings to its latches and finish each little machine: give the lever its handle, build a step for the slider, fit gears to the crank. Pieces from one compartment open the next.",
+  "chips": [
+    "Puzzle",
+    "3D",
+    "3 boxes"
+  ],
+  "accent": "#c8362a",
+  "coverAlt": "Brick Box cover: a yellow puzzle box made of toy bricks on a wooden turntable, with an open blue door, a winch on a string, a gear train and an open drawer",
+  "controls": "Mouse, keyboard or touch",
+  "summary": "A 3D puzzle box made of toy bricks. Every compartment is held shut by a latch on a string, pulled by a small machine that is missing a piece. Three boxes, about half an hour. Three.js."
+}
