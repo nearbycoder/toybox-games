@@ -1,0 +1,11 @@
+{
+  "order": 11,
+  "title": "Assembly Arm",
+  "tagline": "Snap commands together. Watch the arm build.",
+  "description": "Program a little robot arm with snap-on command bricks: grab, move, turn, drop, repeat. Press Run and watch it build the model on the blueprint, then trim your program for three stars.",
+  "chips": ["Programming puzzle", "26 levels", "Step-by-step"],
+  "accent": "#c0550a",
+  "coverAlt": "Assembly Arm cover: an orange robot arm on a rail lowering a red toy brick onto a colourful brick house on a blueprint mat",
+  "controls": "Mouse, keyboard or touch",
+  "summary": "A programming puzzle. Snap command bricks into a short program (12 at most), run it, and watch a robot arm build the model on the blueprint. 26 levels in four workshops that add one idea at a time: moves, repeats, long bricks that turn, and smart glides. Canvas 2D."
+}
