@@ -1,0 +1,11 @@
+{
+  "order": 9,
+  "title": "Slot & Slide",
+  "tagline": "Slide it in. Lock it tight.",
+  "description": "Every brick slides into the frame along one straight path, so the order is everything. Find it, then drop in the gold key and hear the whole block click shut.",
+  "chips": ["Logic", "3D", "28 puzzles", "Daily"],
+  "accent": "#2f7fe0",
+  "coverAlt": "Slot & Slide cover: a grey frame packed with colourful toy brick pieces, and the gold key brick sliding into the last gap",
+  "controls": "Mouse, keyboard or touch",
+  "summary": "A 3D assembly puzzle. Each interlocking brick piece slides in along one straight open path; find the order that fills the frame, then lock it with the gold key. 28 hand-tuned puzzles in four sets, all checked by a solver, plus a generated daily puzzle. Three.js."
+}
