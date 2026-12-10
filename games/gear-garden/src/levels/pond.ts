@@ -1,0 +1,100 @@
+import type { LevelDef } from './types';
+import { CW, CCW, S, M, L, wheel, pump, conveyor, kit, G, B, X1, X2, HALF } from './build';
+
+const base = { garden: 'pond' as const };
+
+export const pond: LevelDef[] = [
+  {
+    ...base, id: 'pond-01', index: 0, name: "Seed Ride", w: 5, h: 4,
+    rows: [" ....",".....",". ...","....."],
+    sources: [wheel(4, 3, S, CCW)],
+    devices: [conveyor(0, 3, -1, CCW, X1)],
+    ponds: [[-3.6,-1.7]],
+    kit: kit(3, 0, 0, 0),
+    solution: [G(2, 3, S), G(0, 3, S)],
+    caption: "A belt carries seeds and tosses them into the pot",
+  },
+  {
+    ...base, id: 'pond-02', index: 1, name: "Belt Up", w: 7, h: 3,
+    rows: [".......",".......",".. o .."],
+    sources: [wheel(0, 2, S, CW)],
+    devices: [pump(6, 2, 1, CW, X1)],
+    ponds: [[2.6, 4.6]],
+    kit: kit(1, 0, 0, 1),
+    solution: [G(6, 2, S), B([0, 2], [6, 2])],
+    caption: "Pick the belt, then tap two gears: they turn the same way",
+  },
+  {
+    ...base, id: 'pond-03', index: 2, name: "Easy Does It", w: 8, h: 3,
+    sources: [wheel(6, 2, S, CCW)],
+    devices: [conveyor(1, 2, 1, CCW, HALF)],
+    kit: kit(2, 2, 0, 0),
+    solution: [G(4, 2, S), G(1, 2, M)],
+    caption: "Too fast and the seed flies past the pot",
+  },
+  {
+    ...base, id: 'pond-04', index: 3, name: "Over the Top", w: 5, h: 5,
+    rows: [".....",".....",".....",".....","..o.o"],
+    sources: [wheel(3, 4, S, CW)],
+    devices: [conveyor(0, 3, -1, CCW, X1)],
+    ponds: [[-3.6,-1.7]],
+    kit: kit(3, 2, 0, 0),
+    solution: [G(3, 1, M), G(0, 1, S), G(0, 3, S)],
+  },
+  {
+    ...base, id: 'pond-05', index: 4, name: "Twisted", w: 7, h: 3,
+    rows: [".......",".......",".. o .."],
+    sources: [wheel(0, 2, S, CW)],
+    devices: [pump(6, 2, 1, CCW, X1)],
+    ponds: [[2.6, 4.6]],
+    kit: kit(1, 0, 0, 1),
+    solution: [G(6, 2, S), B([0, 2], [6, 2], true)],
+    caption: "Tap a belt's middle knob, then Twist: the far gear turns the other way",
+  },
+  {
+    ...base, id: 'pond-06', index: 5, name: "Belt Boost", w: 8, h: 4,
+    rows: ["........","........","........","..o.o..."],
+    sources: [wheel(0, 3, M, CW)],
+    devices: [pump(6, 3, 1, CW, X2)],
+    ponds: [[2.2, 4.4]],
+    kit: kit(2, 1, 0, 1),
+    solution: [G(6, 3, S), B([0, 3], [6, 3])],
+    caption: "Belts change speed too: big gear to small gear goes faster",
+  },
+  {
+    ...base, id: 'pond-07', index: 6, name: "Two Ways", w: 8, h: 5,
+    rows: ["........","........","........","....o...","........"],
+    sources: [wheel(5, 3, S, CW)],
+    devices: [conveyor(1, 4, -1, CW, X1), pump(7, 3, -1, CCW, X1)],
+    ponds: [[-2.6,-0.7]],
+    kit: kit(3, 1, 0, 1),
+    solution: [G(7, 3, S), G(1, 4, S), B([5,3], [1,4])],
+  },
+  {
+    ...base, id: 'pond-08', index: 7, name: "Cross Over", w: 8, h: 4,
+    rows: [".oo.....",".o..... ","........","........"],
+    sources: [wheel(6, 3, S, CW)],
+    devices: [pump(4, 3, 1, CCW, X1), conveyor(1, 3, -1, CCW, X1)],
+    ponds: [[-2.6,-0.7]],
+    kit: kit(3, 2, 0, 1),
+    solution: [G(4, 3, S), G(1, 3, S), B([6,3], [1,3], true)],
+  },
+  {
+    ...base, id: 'pond-09', index: 8, name: "Long Reach", w: 8, h: 5,
+    rows: ["........","... ....","........","........","......o."],
+    sources: [wheel(5, 4, S, CW)],
+    devices: [pump(7, 2, -1, CW, X1), conveyor(1, 2, -1, CW, HALF)],
+    kit: kit(4, 2, 0, 1),
+    solution: [G(5, 2, S), G(7, 2, S), G(1, 2, M), B([5,4], [1,2])],
+  },
+  {
+    ...base, id: 'pond-10', index: 9, name: "Lily Pond Works", w: 7, h: 5,
+    rows: [".......","o.... .","..... .",".......","..... ."],
+    sources: [wheel(6, 4, S, CW)],
+    devices: [conveyor(1, 4, -1, CCW, HALF), pump(4, 2, 1, CW, X1)],
+    kit: kit(4, 1, 1, 1),
+    solution: [G(6, 2, S), G(4, 2, S), G(1, 4, M), B([6,4], [1,4], true)],
+  },
+];
+
+void L;
