@@ -15,6 +15,8 @@ games/my-game/
   public/            sounds, images and models, served next to index.html
 ```
 
+`public/` also holds what a phone needs to install the game as an app: `manifest.webmanifest`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` (keep the subject in the middle 80%) and `apple-touch-icon.png` (180×180). Copy the manifest and the matching `<head>` tags from another game, then change the name, the colours and the `id` (`/toybox-games/my-game/`). In `index.html`, link them with a leading slash (`/manifest.webmanifest`); Vite turns that into a relative path.
+
 Folder names are lowercase with dashes (`my-game`). That name is the game's URL: `/my-game/`.
 
 `vite.config.ts` must keep these:
