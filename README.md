@@ -1,6 +1,6 @@
 # Toybox Games
 
-Free, open-source puzzle games for the browser, made of toy bricks, gears and other little machines. No ads, no accounts, no tracking. Progress saves in your own browser.
+Free, open-source puzzle games for the browser, made of toy bricks, gears and other little machines. No ads. No accounts, cookies or player tracking. The website counts visitors, page views and play clicks anonymously. Progress saves in your own browser.
 
 **Play them here: https://nearbycoder.github.io/toybox-games/**
 
